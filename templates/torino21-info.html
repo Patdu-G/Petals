@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/addtocart.css">
+    <title>Torino 21 - Product Info</title>
+</head>
+<body>
+
+<div class="header">
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <a href="website.html"><img src="/static/logo.png" width="125px" /></a>
+            </div>
+            <nav>
+                <ul id="MenuItems">
+                    <li><a href="website.html">Home</a></li>
+                    <li><a href="explore.html">Explore</a></li>
+                    <li><a href="men's.html">Men's</a></li>
+                    <li><a href="#" id="aboutusBtn">About Us</a></li>
+                    <li><a href="#" id="callUsBtn">Call Us</a></li>
+                    <audio id="callAudio" src="/static/audioCall.mp3"></audio>
+                </ul>
+            </nav>
+            <img src="/static/bag-logo.jpg" width="30px" height="30px">
+            <img src="/static/menu-icon.png" class="menu-icon" onclick="toggleDropdown()">
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="left-column">
+        <img class="product-img" src="/static/torino-pic.webp" alt="Torino 21 Bottle">
+        <div class="ingredient-row">
+            <img class="card-img" src="/static/torino-pic1.webp" alt="Ing 1">
+            <img class="card-img" src="/static/torino-pic3.png" alt="Ing 2">
+            <img class="card-img" src="/static/torino-pic2.png" alt="Ing 3">
+        </div>
+    </div>
+    <div class="product-info2">
+        <h1 class="title">Torino 21</h1>
+        <div style="margin-bottom:6px;">Xerjoff</div>
+        
+        <div class="accords-chart">
+            <div class="accord-title">main accords</div>
+            <div class="accord-bar" style="width: 100%; background: #449282;">aromatic</div>
+            <div class="accord-bar" style="width: 92%; background: #47a59b;">fresh spicy</div>
+            <div class="accord-bar" style="width: 82%; background: #61a773;">green</div>
+            <div class="accord-bar" style="width: 72%; background: #a7cced;">citrus</div>
+            <div class="accord-bar" style="width: 68%; background: #dbcae1;">musky</div>
+        </div>
+
+        <p><b>Inspired</b> by the highly competitive world of professional tennis...</p>
+        
+        <div id="price" class="price">₱1,445.00</div>
+        
+        <div class="add-cart-row">
+            <div class="size-radio-row">
+                <label><input type="radio" name="size" value="100" checked> 100 ml</label>
+                <label><input type="radio" name="size" value="200"> 200 ml</label>
+                <label><input type="radio" name="size" value="300"> 300 ml</label>
+            </div>
+            <div class="cart-controls">
+                <button class="addCartBtn" onclick="addToCart()">Add to Cart</button>
+                <input type="number" class="qty-input" id="qty" value="1" min="1">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="notes-section">
+        <h2>Top Notes</h2>
+        <div class="notes-row">
+            <div class="note">
+                <img src="/static/mint.jpg" alt="Mint">
+                <div class="note-label">Mint</div>
+            </div>
+            <div class="note">
+                <img src="/static/basil.jpg" alt="Basil">
+                <div class="note-label">Basil</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="callUsModal" class="modal"><div class="modal-content"><span class="close">×</span><h2>Contact Us</h2></div></div>
+<div id="aboutUsModal" class="modal"><div class="modal-content"><span class="close">×</span><h2>Petals</h2></div></div>
+
+<script src="/static/main.js"></script>
+<script>
+  const prices = { 100: 1445, 200: 2750, 300: 3880 };
+  const priceDiv = document.getElementById('price');
+  const qtyInput = document.getElementById('qty');
+  const sizeRadios = document.getElementsByName('size');
+  function updatePrice() {
+    let size = "100";
+    for (let radio of sizeRadios) { if (radio.checked) size = radio.value; }
+    const qty = parseInt(qtyInput.value) || 1;
+    priceDiv.textContent = '₱' + (prices[size] * qty).toLocaleString();
+  }
+  qtyInput.addEventListener('input', updatePrice);
+  sizeRadios.forEach(radio => radio.addEventListener('change', updatePrice));
+  updatePrice();
+</script>
+
+</body>
+</html>

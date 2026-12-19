@@ -1,0 +1,63 @@
+{% extends "auth_base.html" %}
+
+{% block title %}Create account{% endblock %}
+
+{% block media %}
+<img src="/static/lv.avif" alt="">
+{% endblock %}
+{% block media_eyebrow %}Private collection{% endblock %}
+{% block media_title %}Find the scent that feels like you.{% endblock %}
+
+{% block eyebrow %}Join Petals{% endblock %}
+{% block heading %}Create account{% endblock %}
+
+{% block form %}
+<form action="/register" method="post" class="d-grid gap-4" id="registerForm" novalidate>
+  <div>
+    <label class="form-label small" for="username">Username</label>
+    <input type="text" class="form-control petals-input" id="username" name="username"
+           value="{{ username or '' }}" autocomplete="username" required autofocus>
+    <div class="invalid-feedback">Please choose a username.</div>
+  </div>
+  <div>
+    <label class="form-label small" for="email">Email</label>
+    <input type="email" class="form-control petals-input" id="email" name="email"
+           value="{{ email or '' }}" autocomplete="email" required>
+    <div class="invalid-feedback">Please enter a valid email.</div>
+  </div>
+  <div class="row g-4">
+    <div class="col-sm-6">
+      <label class="form-label small" for="password">Password</label>
+      <div class="position-relative">
+        <input type="password" class="form-control petals-input pe-5" id="password" name="password" autocomplete="new-password" minlength="6" required>
+        <button type="button" class="btn btn-link pw-toggle" data-toggle-password="password" aria-label="Show password"><i class="bi bi-eye"></i></button>
+        <div class="invalid-feedback">At least 6 characters.</div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <label class="form-label small" for="confirm_password">Confirm password</label>
+      <input type="password" class="form-control petals-input" id="confirm_password" name="confirm_password" autocomplete="new-password" required>
+      <div class="invalid-feedback">Passwords don't match.</div>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-ink w-100 mt-2">Create account</button>
+</form>
+
+<p class="small text-muted-warm mt-4 mb-0">Already a member? <a href="/login" class="link-ink ms-1">Log in</a></p>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const form = document.getElementById('registerForm');
+  const pw = document.getElementById('password');
+  const confirmPw = document.getElementById('confirm_password');
+  function checkMatch() { confirmPw.setCustomValidity(confirmPw.value && confirmPw.value !== pw.value ? 'mismatch' : ''); }
+  pw.addEventListener('input', checkMatch);
+  confirmPw.addEventListener('input', checkMatch);
+  form.addEventListener('submit', e => {
+    checkMatch();
+    if (!form.checkValidity()) { e.preventDefault(); e.stopPropagation(); }
+    form.classList.add('was-validated');
+  });
+</script>
+{% endblock %}

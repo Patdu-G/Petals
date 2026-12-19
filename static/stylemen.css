@@ -1,0 +1,640 @@
+/* =========================================
+   1. GLOBAL RESETS & FONTS
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Libertinus Serif", serif;
+    overflow-x: hidden;
+    background-color: #fff;
+    color: #333;
+}
+
+a { text-decoration: none; color: #333; }
+p { color: #555; }
+
+/* --- 1. STAGGERED FADE UP --- */
+/* The animation definition */
+@keyframes fadeInUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); /* Starts slightly lower */
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* The Base Class */
+.fade-in-up {
+    opacity: 0; /* Hidden by default */
+    animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* The Delays (The Choreography) */
+.delay-1 { animation-delay: 0.1s; } /* Title appears first */
+.delay-2 { animation-delay: 0.2s; } /* Brand appears second */
+.delay-3 { animation-delay: 0.3s; } /* Description third */
+.delay-4 { animation-delay: 0.4s; } /* Price/Cart fourth */
+/* =========================================
+   2. HEADER & NAVBAR (Desktop)
+   ========================================= */
+.header {
+    background: radial-gradient(#ffffff, #ffd6d6);
+    padding-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.container {
+    max-width: 1300px;
+    margin: auto;
+    padding: 0 25px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+}
+
+.logo img {
+    width: 125px;
+}
+
+/* Search Bar */
+input[type="search"] {
+    width: 450px;
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 25px;
+    border: 1px solid #d89ebb;
+    outline: none;
+    background: rgba(255,255,255,0.9);
+}
+
+nav {
+    flex: 1;
+    text-align: right;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* Icons */
+.bag-logo {
+    width: 28px;
+    height: 28px;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+.menu-icon {
+    width: 28px;
+    margin-left: 20px;
+    cursor: pointer;
+    display: none; /* Hidden on Desktop */
+}
+
+/* Desktop Links */
+nav ul { display: inline-block; margin-right: 20px; }
+nav ul li { display: inline-block; margin-right: 20px; font-size: 16px; }
+
+/* Dropdown */
+.dropdown { position: relative; display: inline-block; }
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 30px;
+    background-color: #fff;
+    min-width: 160px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    z-index: 100;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.dropdown-content a {
+    color: #333;
+    padding: 12px 20px;
+    display: block;
+    font-size: 14px;
+    border-bottom: 1px solid #f4f4f4;
+}
+.dropdown-content a:hover { background-color: #fafafa; }
+
+/* --- 1. SCROLL REVEAL CLASS (Keep this as is) --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- 2. GRID ITEM ZOOM (For the "Explore" page items) --- */
+.col-4 img {
+    transition: transform 0.6s cubic-bezier(0.25, 0.45, 0.45, 0.95);
+}
+.col-4:hover img {
+    transform: scale(1.08); /* Gentle zoom for small items */
+}
+
+/* --- 3. MAIN PRODUCT ANIMATION (The "Fix") --- */
+
+/* The Container handles the Levitating (Float) */
+.product-img-container {
+    animation: float 6s ease-in-out infinite;
+    display: inline-block; /* Keeps the box tight around the image */
+}
+
+/* The Image handles the Zoom (Scale) */
+.product-img {
+    transition: transform 0.5s cubic-bezier(0.25, 0.45, 0.45, 0.95);
+    cursor: pointer;
+    width: 100%; 
+    display: block;
+}
+
+/* When you hover ONLY the main image, zoom in more */
+.product-img:hover {
+    transform: scale(1.15); 
+}
+
+/* Keyframes for Floating */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); } /* Move up 10px */
+    100% { transform: translateY(0px); }
+}
+
+/* =========================================
+   3. SLIDING NAVIGATION (The "Crazy" Idea)
+   ========================================= */
+.header-row {
+    display: flex;
+    overflow-x: auto; /* Allows sliding */
+    scroll-snap-type: x mandatory; /* Snaps to center */
+    white-space: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 20px 0;
+    margin-bottom: 20px;
+    -webkit-overflow-scrolling: touch; /* Smooth scroll on iOS */
+    scrollbar-width: none; /* Hide scrollbar Firefox */
+}
+
+/* Hide scrollbar for Chrome/Safari */
+.header-row::-webkit-scrollbar {
+    display: none;
+}
+
+/* The Links (Fresh, Winter, Title) */
+.header-row a, .header-row .title {
+    display: inline-block;
+    scroll-snap-align: center;
+    text-align: center;
+    transition: transform 0.3s, opacity 0.3s;
+    flex: 0 0 50%; /* Each item takes 50% width -> Neighbor peeks in */
+    text-decoration: none;
+}
+
+/* Active Title Style */
+.header-row .title {
+    font-size: 2rem;
+    color: #444;
+    font-weight: bold;
+    opacity: 1;
+    transform: scale(1);
+    margin: 0;
+}
+
+/* Underline for Active Title */
+.header-row .title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #d89ebb;
+    margin: 5px auto 0;
+    border-radius: 2px;
+}
+
+/* Inactive Links Style */
+.header-row a {
+    font-size: 1.5rem;
+    color: #bbb; /* Faded color */
+    opacity: 0.6;
+    transform: scale(0.9);
+}
+
+.header-row a:hover {
+    color: #d89ebb;
+    opacity: 1;
+}
+
+/* Generic Button (for other parts of site) */
+.btn {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid #d89ebb;
+    color: #333;
+    padding: 8px 25px;
+    border-radius: 20px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.btn:hover { background: #d89ebb; color: #fff; }
+
+/* =========================================
+   4. PRODUCT GRID
+   ========================================= */
+.small-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.col-4 {
+    flex-basis: 18%; /* 5 items per row on Desktop */
+    padding: 15px;
+    min-width: 180px;
+    margin-bottom: 30px;
+    transition: transform 0.3s;
+    text-align: center;
+    background: #fff;
+    border-radius: 8px;
+}
+
+.col-4 img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.col-4 h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 5px 0;
+    color: #222;
+}
+
+.col-4 p {
+    font-size: 14px;
+    color: #666;
+}
+
+.col-4:hover { transform: translateY(-5px); }
+
+/* Price Slider */
+.price-filter-nav { display: flex; align-items: center; gap: 10px; margin-right: 20px; font-size: 14px; }
+
+/* =========================================
+   5. SLEEK PINK FOOTER
+   ========================================= */
+.footer {
+    background: radial-gradient(#ffffff, #ffd6d6);
+    color: #000;
+    padding: 50px 0 20px;
+    border-top: 1px solid #d89ebb;
+    text-align: left;
+}
+
+.footer .row {
+    align-items: flex-start;
+}
+
+.footer h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* Bullet Point Fix */
+.footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer ul li {
+    font-size: 13px;
+    margin-bottom: 12px;
+    color: #555;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.footer ul li:hover { color: #000; }
+
+.footer-col-1, .footer-col-2, .footer-col-3, .footer-col-4 {
+    min-width: 200px;
+    margin-bottom: 20px;
+}
+
+.footer-col-2 {
+    text-align: center;
+    flex: 1;
+}
+
+.footer-col-2 img {
+    width: 80px;
+    margin-bottom: 15px;
+    opacity: 1;
+}
+
+.footer-col-2 p {
+    font-size: 12px;
+    font-style: italic;
+    color: #888;
+}
+
+.copyright {
+    text-align: center;
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 40px;
+    letter-spacing: 1px;
+}
+
+.footer hr { display: none; }
+
+/* =========================================
+   6. MOBILE OPTIMIZATION (Phone Screens)
+   ========================================= */
+@media only screen and (max-width: 800px) {
+
+    /* --- Header Layout --- */
+    .navbar {
+        display: flex;
+        flex-wrap: wrap; 
+        padding: 10px 15px;
+        align-items: center;
+    }
+    
+    .logo img { width: 100px; }
+
+    nav ul, .price-filter-nav { display: none; } 
+    #priceRange { display: none; }
+
+    nav {
+        flex: 1;
+        justify-content: flex-end;
+    }
+
+    .menu-icon { 
+        display: block; 
+        margin-left: 15px;
+    }
+
+    /* Full Width Search */
+    .navbar form {
+        order: 3;
+        width: 100%;
+        margin-top: 15px;
+    }
+    input[type="search"] { width: 100%; }
+
+    /* --- Sliding Nav Adjustment --- */
+    .header-row {
+        gap: 0;
+        padding: 20px 0;
+    }
+    
+    .header-row a, .header-row .title {
+        flex: 0 0 60%; /* Item takes 60% width to allow neighbor peek */
+    }
+    
+    .title { font-size: 1.8rem; }
+    .header-row a { font-size: 1.4rem; }
+
+    /* --- 2-COLUMN GRID (Fixed) --- */
+    .small-container { padding: 0 10px; }
+    
+    .row {
+        gap: 10px;
+        justify-content: space-between;
+    }
+
+    .col-4 {
+        flex-basis: 48%; /* Force 2 items per row */
+        max-width: 48%;
+        min-width: unset;
+        padding: 10px 5px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        border-radius: 6px;
+    }
+
+    .col-4 img { height: 130px; margin-bottom: 8px; }
+    .col-4 h4 { font-size: 13px; height: 32px; overflow: hidden; }
+    .col-4 p { font-size: 12px; }
+
+    /* --- MOBILE FOOTER (2 Columns Side-by-Side) --- */
+    .footer {
+        padding: 30px 15px;
+        text-align: center;
+    }
+
+    .footer .row {
+        display: flex;
+        flex-direction: row; 
+        flex-wrap: wrap;     
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    .footer-col-2 { 
+        width: 100%;
+        flex-basis: 100%;
+        order: 1; 
+        margin-bottom: 30px;
+    }
+
+    .footer-col-3, .footer-col-4 {
+        width: 50%;
+        flex-basis: 50%;
+        min-width: unset; 
+        order: 2; 
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    
+    .footer h3 { margin-bottom: 15px; }
+}
+
+/* Modals */
+.modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+.modal-content { background-color: #fff; margin: 20% auto; padding: 30px; width: 90%; max-width: 400px; border-radius: 12px; text-align: center; position: relative; }
+.close { position: absolute; right: 20px; top: 15px; font-size: 24px; cursor: pointer; }
+
+
+/* =========================================
+   7. LUXURY ANIMATIONS (New Additions)
+   ========================================= */
+
+/* A. Keyframes Definition */
+
+/* The "Reveal" - Applied to main containers (Fade in + Slide up) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- FIXED ANIMATION (Preserves specific lengths) --- */
+
+/* 1. Change the Keyframes to use 'max-width' */
+/* --- FIXED ANIMATION --- */
+/* We change 'width' to 'max-width' so it respects the % in your HTML */
+
+@keyframes growBar {
+    from { max-width: 0%; }
+    to { max-width: 100%; } 
+}
+
+.accord-bar {
+    /* Ensure this says 'max-width' if you copied the old one, 
+       otherwise just keep the animation line: */
+    animation: growBar 1.5s ease-out forwards;
+    
+    /* Keep the rest the same */
+    transform-origin: left;
+    overflow: hidden; 
+}
+
+/* 2. Update the Accord Bar class */
+.accord-bar {
+    /* Keep your existing styles, just ensure these 3 lines are there: */
+    animation: growBar 1.5s ease-out forwards;
+    transform-origin: left;
+    overflow: hidden; /* <--- IMPORTANT: Hides text while bar is growing */
+    
+    /* Ensure these are still here from before: */
+    height: 28px;
+    line-height: 28px;
+    border-radius: 4px;
+    padding-left: 12px;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: lowercase;
+    margin-bottom: 5px;
+    white-space: nowrap;
+}
+/* The "Pop" - Applied to Notes/Images (Scale up) */
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    50% { box-shadow: 0 4px 20px rgba(255, 182, 193, 0.6); } /* Pinkish glow */
+    100% { box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+}
+
+.checkout-btn, .submit-btn {
+    animation: pulseGlow 3s infinite;
+}
+
+
+/* B. Application Rules */
+
+/* 1. Page Reveal */
+.product-container, .cart-container, .checkout-container {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* 2. Accord Bar Bloom */
+.accord-bar {
+    animation: growBar 1.5s ease-out forwards;
+    transform-origin: left;
+}
+
+/* 3. Note Images Pop (Staggered) */
+.note-item img {
+    opacity: 0; /* Hidden initially */
+    animation: popIn 0.6s ease-out forwards;
+}
+.note-item:nth-child(1) img { animation-delay: 0.2s; }
+.note-item:nth-child(2) img { animation-delay: 0.3s; }
+.note-item:nth-child(3) img { animation-delay: 0.4s; }
+.note-item:nth-child(4) img { animation-delay: 0.5s; }
+
+/* 4. Checkout Button Pulse */
+.checkout-btn, .submit-btn {
+    animation: pulseGlow 3s infinite;
+}
+
+/* 5. Hover Effects (Lift) */
+.cart-item, .payment-card, .note-item img {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cart-item:hover, .payment-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.note-item img:hover {
+    transform: scale(1.05);
+    border-color: #000;
+}
+
+/* --- RESPONSIVE SEARCH BAR --- */
+
+/* Default: Hide the mobile search container inside the menu */
+.mobile-search-container {
+    display: none;
+}
+
+/* ON PHONES (Screen less than 800px) */
+@media (max-width: 800px) {
+    
+    /* 1. HIDE the Header Search Bar (Fixes the broken layout) */
+    .desktop-search {
+        display: none !important;
+    }
+
+    /* 2. SHOW the Menu Search Bar (So they can still search) */
+    .mobile-search-container {
+        display: block;
+    }
+}
+/* =========================================
+   DESKTOP FIX: show the menu + fit the Fresh/Winter row
+   ========================================= */
+@media only screen and (min-width: 801px) {
+    .menu-icon { display: block; }
+
+    .header-row {
+        justify-content: center;
+        gap: 80px;
+        overflow-x: visible;
+    }
+    .header-row a, .header-row .title { flex: 0 0 auto; }
+}

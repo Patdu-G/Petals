@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{#
+  Shared layout for the category pages (Fresh, Men's, Winter).
+  Each page sets: products, cat, page_title, hero_img, hero_eyebrow, hero_text
+  products = list of (brand, name, link, image, price in centavos)
+#}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+{% set tabs = [("explore", "Explore", "/explore.html"), ("fresh", "Fresh", "/fresh.html"), ("mens", "Men's", "/men's.html"), ("winter", "Winter", "/winter.html")] %}
+
+<!-- Hero: ingredient backdrop -->
+<section class="petals-hero" style="background-image: url('/static/{{ hero_img }}');">
+  <div class="container-fluid px-3 px-lg-5 pb-5">
+    <p class="eyebrow mb-2">{{ hero_eyebrow }}</p>
+    <h1 class="display-serif display-3 mb-2">{{ page_title }}</h1>
+    <p class="mb-0 col-lg-5" style="color: rgba(255,255,255,.85);">{{ hero_text }}</p>
+  </div>
+</section>
+
+<div class="container-fluid px-3 px-lg-5 py-5">
+
+  <!-- Category tabs + price filter -->
+  <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4 mb-5">
+    <ul class="nav category-tabs">
+      {% for key, label, href in tabs %}
+      <li class="nav-item">
+        <a class="nav-link {{ 'active' if key == cat }}" {% if key == cat %}aria-current="page"{% endif %} href="{{ href }}">{{ label }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="d-flex align-items-center gap-3" style="min-width: 280px;">
+      <span class="eyebrow text-nowrap">Up to <span id="priceValue" class="text-dark">₱4.99</span></span>
+      <input type="range" class="form-range" id="priceRange" min="199" max="499" step="100" value="499" aria-label="Maximum price">
+      <span class="eyebrow text-nowrap"><span id="resultCount">{{ products|length }}</span> items</span>
+    </div>
+  </div>
+
+  <!-- Product grid -->
+  <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 gx-3 gx-lg-4 gy-5" id="productGrid">
+    {% for brand, name, link, img, cents in products %}
+    <div class="col product-col" data-price="{{ cents }}">
+      <div class="product-tile">
+        <a href="/{{ link }}" class="stretched-link" aria-label="{{ brand }} {{ name }}"></a>
+        <div class="tile-img">
+          <img src="/static/{{ img }}" alt="{{ brand }} {{ name }}" loading="lazy">
+        </div>
+        <p class="tile-name">{{ name }}</p>
+        <p class="tile-brand mb-1">{{ brand }}</p>
+        <p class="tile-price mb-0">₱{{ '%.2f' % (cents / 100) }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+
+{# swipe targets: previous / next tab, wrapping around #}
+{% set keys = tabs | map(attribute=0) | list %}
+{% set i = keys.index(cat) %}
+{% set prev_href = tabs[(i - 1) % tabs|length][2] %}
+{% set next_href = tabs[(i + 1) % tabs|length][2] %}
+<span id="swipeTargets" data-prev="{{ prev_href }}" data-next="{{ next_href }}" hidden></span>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Price filter
+  const priceRange = document.getElementById('priceRange');
+  const priceValue = document.getElementById('priceValue');
+  const resultCount = document.getElementById('resultCount');
+  priceRange.addEventListener('input', () => {
+    const max = parseInt(priceRange.value);
+    priceValue.textContent = '₱' + (max / 100).toFixed(2);
+    let shown = 0;
+    document.querySelectorAll('.product-col').forEach(col => {
+      const show = parseInt(col.dataset.price) <= max;
+      col.classList.toggle('d-none', !show);
+      if (show) shown++;
+    });
+    resultCount.textContent = shown;
+  });
+
+  // Swipe left/right on phones to move between categories
+  const swipe = document.getElementById('swipeTargets').dataset;
+  let touchStartX = 0, touchStartY = 0;
+  document.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].screenX; touchStartY = e.changedTouches[0].screenY;
+  });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    const dy = e.changedTouches[0].screenY - touchStartY;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy)) return;   // ignore scrolls
+    window.location.href = dx < 0 ? swipe.next : swipe.prev;
+  });
+</script>
+{% endblock %}

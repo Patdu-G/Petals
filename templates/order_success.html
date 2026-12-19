@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Order placed{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-3 px-lg-5 py-5">
+  <div class="col-lg-6 py-lg-5">
+    <p class="eyebrow mb-2">Order #{{ order.order_id }}</p>
+    <h1 class="display-serif display-4 mb-4">Thank you, {{ order.customer.name }}.</h1>
+    <p class="text-muted-warm mb-5">Your order has been placed and is now <strong class="text-dark">{{ order.status|lower }}</strong>. We'll deliver to {{ order.customer.address }}.</p>
+
+    <div class="summary-box mb-5">
+      <ul class="list-unstyled mb-3">
+        {% for item in order['items'] %}
+        <li class="d-flex justify-content-between small mb-2">
+          <span>{{ item.product }} &middot; {{ item.size }} ml &times; {{ item.qty }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      <div class="d-flex justify-content-between border-top pt-3 small text-muted-warm mb-1"><span>Payment</span><span>{{ {'card': 'Card', 'gcash': 'GCash', 'cod': 'Cash on delivery'}.get(order.payment_method, order.payment_method) }}</span></div>
+      <div class="d-flex justify-content-between small text-muted-warm mb-3"><span>Date</span><span>{{ order.date }}</span></div>
+      <div class="d-flex justify-content-between fs-5"><span>Total</span><span>₱{{ "{:,.2f}".format(order.total_price) }}</span></div>
+    </div>
+
+    <a href="/website.html" class="btn btn-ink">Back to home</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/stylemen.css">
+    <title>{{ product.name }} - Product Info</title>
+    
+    <style>
+        /* --- PRODUCT SPECIFIC STYLES --- */
+        .product-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+
+        /* Left Column (Images) */
+        .left-column {
+            flex: 1;
+            text-align: center;
+        }
+        .product-img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+        .ingredient-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .card-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Right Column (Info) */
+        .product-info {
+            flex: 1;
+        }
+        .product-title {
+            font-size: 2.8rem;
+            margin-bottom: 5px;
+            color: #222;
+            font-family: "Libertinus Serif", serif;
+        }
+        .brand-name {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* FULL ACCORDS CHART */
+        .accords-chart {
+            margin: 25px 0;
+            padding: 10px 0;
+            text-align: left;
+        }
+
+        /* --- FIXED: REMOVED BLUE BOX TO MATCH BAL D'AFRIQUE --- */
+        .accord-title {
+            font-size: 0.9rem;
+            text-transform: lowercase;
+            margin-bottom: 15px;
+            color: #444;
+            text-align: center;
+            font-weight: bold;
+            text-decoration: underline;
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .accord-bar {
+            height: 28px;
+            line-height: 28px;
+            border-radius: 4px;
+            padding-left: 12px;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: lowercase;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Description & Price */
+        .product-desc {
+            line-height: 1.6;
+            color: #555;
+            margin: 30px 0;
+            font-size: 1rem;
+        }
+        .price-tag {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 25px;
+        }
+
+        /* Cart Controls */
+        .add-cart-row {
+            margin-top: 30px;
+        }
+        .size-options {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            justify-content: flex-start;
+        }
+        .size-options label {
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        input[type="radio"] {
+            accent-color: #d89ebb; 
+            transform: scale(1.2);
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .addCartBtn {
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .addCartBtn:hover { background: #333; }
+        
+        .qty-input {
+            width: 60px;
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* NOTES SECTION */
+        .notes-section {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .notes-category {
+            margin-bottom: 50px;
+        }
+        .notes-category h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #222;
+        }
+        
+        .notes-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .note-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 110px;
+        }
+        .note-item img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 1px solid #eee;
+        }
+        .note-label {
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            max-width: 1100px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+        .reviews-row {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+        }
+        .review-card {
+            min-width: 300px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            border: 1px solid #eee;
+        }
+        .review-card img {
+            width: 50px; height: 50px;
+            border-radius: 50%; object-fit: cover;
+        }
+        .review-user { font-weight: bold; display: block; font-size: 0.9rem; }
+        .review-verified { font-size: 0.75rem; color: #4caf50; }
+        .review-stars { color: #f4c150; margin: 5px 0; }
+        .review-text { font-size: 0.9rem; color: #555; margin: 0; }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 800px) {
+            .product-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .left-column, .product-info {
+                width: 100%;
+                text-align: center;
+            }
+            .size-options { justify-content: center; }
+            .cart-actions { justify-content: center; }
+            .accord-title { text-align: center; }
+            .accord-bar { margin: 0 auto 5px auto; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">
+          <a href="website.html"><img src="/static/logo.png" width="125px" /></a>
+        </div>
+        <nav>
+          <img src="/static/bag-logo.jpg" class="bag-logo">
+          <div class="dropdown">
+            <img src="/static/menu-icon.png" class="menu-icon" onclick="toggleDropdown()" style="cursor:pointer;">
+            <div id="dropdownMenu" class="dropdown-content">
+                <a href="explore.html">Explore</a>
+                <a href="men's.html">Men's</a>
+                <a href="website.html">Home</a>
+                <a href="#" onclick="document.getElementById('aboutUsModal').style.display='block'">About Us</a>
+                <a href="#" onclick="document.getElementById('callUsModal').style.display='block'">Call Us</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+</div>
+
+<div class="product-container">
+    <div class="left-column">
+        <img class="product-img" src="{{ product.image }}" alt="{{ product.name }}">
+        
+        <div class="ingredient-row">
+            <img class="card-img" src="/static/baby-pic2.png" alt="Thumb 1">
+            <img class="card-img" src="/static/baby-pic1.png" alt="Thumb 2">
+            <img class="card-img" src="/static/baby-pic.png" alt="Thumb 3">
+        </div>
+    </div>
+    
+    <div class="product-info">
+        <h1 class="product-title">{{ product.name }}</h1>
+        
+        <div class="brand-name">{{ product.brand }}</div>
+        
+        <div class="accords-chart">
+            <div class="accord-title">main accords</div>
+            <div class="accord-bar" style="width: 97%; background: #f8f976; color: #464646;">vanilla</div>
+            <div class="accord-bar" style="width: 88%; background: #a8ec77; color: #464646;">fresh spicy</div>
+            <div class="accord-bar" style="width: 80%; background: #e67965; color: #fff;">warm spicy</div>
+            <div class="accord-bar" style="width: 75%; background: #a57668; color: #fff;">leather</div>
+            <div class="accord-bar" style="width: 67%; background: #e9d6ae; color: #464646;">powdery</div>
+            <div class="accord-bar" style="width: 62%; background: #d7a072; color: #464646;">amber</div>
+            <div class="accord-bar" style="width: 59%; background: #e3d8e3; color: #464646;">musky</div>
+            <div class="accord-bar" style="width: 53%; background: #8ad0cc; color: #464646;">aromatic</div>
+            <div class="accord-bar" style="width: 46%; background: #b19c8c; color: #464646;">balsamic</div>
+            <div class="accord-bar" style="width: 42%; background: #a58d73; color: #fff;">woody</div>
+        </div>
+
+        <p class="product-desc">
+            {{ product.description }}
+        </p>
+        
+        <div id="price" class="price-tag">₱{{ product.price }}.00</div>
+        
+        <div class="add-cart-row">
+             <div class="size-options">
+                <label><input type="radio" name="size" value="100" checked> 100 ml</label>
+                <label><input type="radio" name="size" value="200"> 200 ml</label>
+                <label><input type="radio" name="size" value="300"> 300 ml</label>
+             </div>
+             <div class="cart-actions">
+                <button class="addCartBtn" onclick="addToCart()">Add to Cart</button>
+                <input type="number" class="qty-input" id="qty" value="1" min="1">
+             </div>
+        </div>
+    </div>
+</div>
+
+<div class="notes-section">
+    <div class="notes-category">
+        <h3>Top Notes</h3>
+        <div class="notes-grid">
+            <div class="note-item">
+                <img src="/static/bp pepper.jpg" alt="Pepper">
+                <div class="note-label">Black & Pink Pepper</div>
+            </div>
+            <div class="note-item">
+                <img src="/static/pepper.avif" alt="Black Pepper">
+                <div class="note-label">Black Pepper</div>
+            </div>
+            <div class="note-item">
+                <img src="/static/elemi.webp" alt="Elemi">
+                <div class="note-label">Elemi</div>
+            </div>
+            <div class="note-item">
+                <img src="/static/pink pepper.webp" alt="Pink Pepper">
+                <div class="note-label">Pink Pepper</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notes-category">
+        <h3>Middle Notes</h3>
+        <div class="notes-grid">
+            <div class="note-item">
+                <img src="/static/olibanum.webp" alt="Olibanum">
+                <div class="note-label">Olibanum</div>
+            </div>
+            <div class="note-item">
+                <img src="/static/saffron.webp" alt="Saffron">
+                <div class="note-label">Saffron</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notes-category">
+        <h3>Base Notes</h3>
+        <div class="notes-grid">
+            <div class="note-item">
+                <img src="/static/bvanilla.jpg" alt="Bourbon Vanilla">
+                <div class="note-label">Bourbon Vanilla</div>
+            </div>
+            <div class="note-item">
+                <img src="/static/suede.jpg" alt="Suede">
+                <div class="note-label">Suede</div>
+            </div>
+            <div class="note-item">
+                <img src="/static/cedarwood-pic.jpg" alt="Cedar">
+                <div class="note-label">Cedar</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="reviews-section">
+        <h2>Customer Reviews</h2>
+        <div class="reviews-row">
+            <div class="review-card">
+                <img src="/static/bal-review.png" alt="User">
+                <div class="review-body">
+                    <span class="review-user">@User123</span>
+                    <span class="review-verified">Verified Buyer</span>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">Absolutely stunning scent! The vanilla is perfect.</p>
+                </div>
+            </div>
+            <div class="review-card">
+                <img src="/static/bal-review2.png" alt="User">
+                <div class="review-body">
+                    <span class="review-user">@FragranceLvr</span>
+                    <span class="review-verified">Verified Buyer</span>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">Spicy, sweet, and lasts all day.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="footer-col-2">
+          <img src="/static/logo.png">
+          <p>A place for smelly waters.</p>
+        </div>
+        <div class="footer-col-3">
+          <h3> Contact Us: </h3>
+          <ul>
+            <li>Email</li>
+            <li>Telephone</li>
+            <li>Legal</li>
+          </ul>
+        </div>
+        <div class="footer-col-4">
+          <h3> Follow Us: </h3>
+          <ul>
+            <li>Facebook</li>
+            <li>X</li>
+            <li>Instagram</li>
+            <li>Tiktok</li>
+            <li>Youtube</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <hr>
+    <p class="copyright">Petals © - Petals ® - Petals <sup>™</sup></p>
+</div>
+
+<div id="callUsModal" class="modal">
+    <div class="modal-content"><span class="close">×</span><h2>Contact Us</h2></div>
+</div>
+<div id="aboutUsModal" class="modal">
+    <div class="modal-content"><span class="close">×</span><h2>Petals</h2></div>
+</div>
+
+<script src="/static/main.js"></script>
+
+<script>
+  // DYNAMIC PRICE LOGIC
+  const basePrice = {{ product.price }};
+  
+  const prices = { 
+    100: basePrice, 
+    200: Math.round(basePrice * 1.9), 
+    300: Math.round(basePrice * 2.7) 
+  };
+  
+  const priceDiv = document.getElementById('price');
+  const qtyInput = document.getElementById('qty');
+  const sizeRadios = document.getElementsByName('size');
+
+  function updatePrice() {
+    let size = "100";
+    for (let radio of sizeRadios) { if (radio.checked) size = radio.value; }
+    const qty = parseInt(qtyInput.value) || 1;
+    const total = prices[size] * qty;
+    priceDiv.textContent = '₱' + total.toLocaleString() + '.00';
+  }
+
+  if(qtyInput && sizeRadios.length > 0){
+      qtyInput.addEventListener('input', updatePrice);
+      sizeRadios.forEach(radio => radio.addEventListener('change', updatePrice));
+      updatePrice();
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% set active = 'explore' %}
+
+{% block title %}{{ 'Search: ' ~ search_term if search_term else 'Explore' }}{% endblock %}
+
+{% block content %}
+{% set tabs = [("explore", "Explore", "/explore.html"), ("fresh", "Fresh", "/fresh.html"), ("mens", "Men's", "/men's.html"), ("winter", "Winter", "/winter.html")] %}
+
+{# Sections: (title, [ (brand, name, image, price, sale price or none) ]) #}
+{% set sections = [
+  ("Featured", [
+    ("Parfums De Marly", "Greenley", "greenley-product.jpg", "₱1.99", none),
+    ("Louis Vuitton", "Symphony", "symphony-product.webp", "₱2.99", none),
+    ("Yves Saint Laurent", "Myslf Le Parfum", "ysl myself.webp", "₱3.99", none),
+    ("Amouage", "Outlands", "outlands.jpg", "₱4.99", none)]),
+  ("Designer", [
+    ("Giorgio Armani", "Acqua di Giò Profondo", "profondo-product.jpg", "₱1.99", none),
+    ("Chanel", "Allure Homme Sport", "sport-product.jpg", "₱2.99", none),
+    ("Jean Paul Gaultier", "Le Male Elixir", "elixir-product.webp", "₱3.99", none),
+    ("Dior", "Homme Intense", "homme-product.webp", "₱4.99", none)]),
+  ("Niche", [
+    ("Creed", "Aventus Absolu", "absolu-product.jpg", "₱1.99", none),
+    ("Ex Nihilo", "Blue Talisman", "blue-product.jpg", "₱2.99", none),
+    ("Clive Christian", "Blonde Amber", "blonde-product.jpg", "₱3.99", none),
+    ("Roja Parfums", "Amber Aoud", "roja-product.webp", "₱4.99", none)]),
+  ("Men's", [
+    ("Jean Paul Gaultier", "Ultramale", "ultramale.jpg", "₱1.99", none),
+    ("Chanel", "Bleu de Chanel", "bdc-product.jpg", "₱2.99", none),
+    ("Dior", "Sauvage Elixir", "sauvage-product.webp", "₱3.99", none),
+    ("Versace", "Eros Flame", "eros-product.webp", "₱4.99", none)]),
+  ("Women's", [
+    ("Burberry", "Goddess", "goddess=product.webp", "₱1.99", none),
+    ("Gucci", "Flora Gorgeous Gardenia", "flora-product.webp", "₱2.99", none),
+    ("Parfums De Marly", "Valaya", "valaya-product.jpg", "₱3.99", none),
+    ("Yves Saint Laurent", "Libre", "libre-product.jpg", "₱4.99", none)]),
+  ("On sale", [
+    ("Stéphane Humbert Lucas", "God of Fire", "gof-product.webp", "₱1.99", "₱1.00"),
+    ("Maison Francis Kurkdjian", "Grand Soir", "grand-product.jpg", "₱2.99", "₱1.00"),
+    ("Guerlain", "Herbes Troublantes", "herbes-product.jpg", "₱3.99", "₱1.00"),
+    ("Louis Vuitton", "Ombre Nomade", "ombre-product.webp", "₱4.99", "₱1.00")])
+] %}
+
+<!-- Header (text only, Byredo-style) -->
+<section class="container-fluid px-3 px-lg-5 pt-5 pb-4">
+  {% if search_term %}
+    <p class="eyebrow mb-2">Search</p>
+    <h1 class="display-serif display-3 mb-0">&ldquo;{{ search_term }}&rdquo;</h1>
+  {% else %}
+    <p class="eyebrow mb-2">The whole collection</p>
+    <h1 class="display-serif display-3 mb-3">Explore</h1>
+    <p class="text-muted-warm col-lg-5 mb-0">Designer icons, niche discoveries and a few things on sale &mdash; everything Petals carries, in one place.</p>
+  {% endif %}
+</section>
+
+<div class="container-fluid px-3 px-lg-5 pb-5">
+
+  <!-- Category tabs -->
+  <ul class="nav category-tabs mb-5">
+    {% for key, label, href in tabs %}
+    <li class="nav-item"><a class="nav-link {{ 'active' if key == 'explore' }}" href="{{ href }}">{{ label }}</a></li>
+    {% endfor %}
+  </ul>
+
+  <!-- ---------- Search results ---------- -->
+  {% if search_term %}
+  <section class="mb-5 pb-4 border-bottom">
+    <p class="eyebrow mb-4">{{ products|length }} result{{ '' if products|length == 1 else 's' }}</p>
+    {% if products %}
+    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 gx-3 gx-lg-4 gy-5">
+      {% for p in products %}
+      <div class="col">
+        <div class="product-tile">
+          <a href="/product/{{ p.id }}" class="stretched-link" aria-label="{{ p.brand }} {{ p.name }}"></a>
+          <div class="tile-img"><img src="{{ p.image|asset }}" alt="{{ p.brand }} {{ p.name }}"></div>
+          <p class="tile-name">{{ p.name }}</p>
+          <p class="tile-brand mb-1">{{ p.brand }}</p>
+          <p class="tile-price mb-0">₱{{ "{:,.2f}".format(p.price) }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted-warm mb-0">Nothing matched. Try a brand (Byredo, Versace), a scent name, or a note like vanilla or bergamot.</p>
+    {% endif %}
+  </section>
+  <p class="eyebrow mb-4">Keep exploring</p>
+  {% endif %}
+
+  <!-- ---------- Sections ---------- -->
+  {% for title, items in sections %}
+  <section class="mb-5 pb-3">
+    <h2 class="display-serif display-6 mb-4">{{ title }}</h2>
+    <div class="row row-cols-2 row-cols-lg-4 gx-3 gx-lg-4 gy-5">
+      {% for brand, name, img, price, sale in items %}
+      <div class="col">
+        <div class="product-tile">
+          <div class="tile-img">
+            {% if sale %}<span class="tile-badge">Sale</span>{% endif %}
+            <img src="/static/{{ img }}" alt="{{ brand }} {{ name }}" loading="lazy">
+          </div>
+          <p class="tile-name">{{ name }}</p>
+          <p class="tile-brand mb-1">{{ brand }}</p>
+          {% if sale %}
+          <p class="tile-price mb-0"><del class="text-muted-warm me-2">{{ price }}</del>{{ sale }}</p>
+          {% else %}
+          <p class="tile-price mb-0">{{ price }}</p>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+
+</div>
+{% endblock %}

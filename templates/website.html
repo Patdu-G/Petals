@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% set active = 'home' %}
+
+{% block title %}Home{% endblock %}
+{% block nav_class %}nav-overlay{% endblock %}
+
+{% block content %}
+
+{# ---------- Campaign panels ----------
+   (eyebrow, title, link text, href, media file, is_video, layout, colour of the text half)
+   layout: "full" = media covers the screen; "left"/"right" = on desktop the media takes that half
+   and the text sits on a colour block (keeps small photos and portrait videos sharp).
+   On phones every panel is full-screen. #}
+{% set panels = [
+  ("Louis Vuitton", "Les Parfums", "Discover the collection", "/explore.html", "MENS_FRAGRANCES.webp", false, "full", ""),
+  ("Giorgio Armani", "Acqua Di Giò", "Discover fresh scents", "/fresh.html", "adg-vid.mp4", true, "right", "#0f1418"),
+  ("Louis Vuitton", "City of Stars", "Shop men's", "/men's.html", "cs.webp", false, "left", "#2a2140"),
+  ("The Petals edit", "Dressed in Scent", "Shop winter scents", "/winter.html", "swyi-vid.mp4", true, "right", "#2b1416"),
+  ("Louis Vuitton", "Attrape-Rêves", "Explore everything", "/explore.html", "atr.avif", false, "left", "#3a2327")
+] %}
+
+<div id="stack">
+  {% for eyebrow, title, cta, href, media, is_video, layout, tone in panels %}
+  <section class="stack-panel {{ 'stack-split stack-split-' ~ layout if layout != 'full' }}" style="z-index: {{ loop.index }};{% if tone %} --panel-tone: {{ tone }};{% endif %}">
+    <div class="panel-media-wrap">
+      {% if is_video %}
+      <video class="panel-media" autoplay muted loop playsinline preload="metadata">
+        <source src="/static/{{ media }}" type="video/mp4">
+      </video>
+      {% else %}
+      <img class="panel-media" src="/static/{{ media }}" alt="{{ eyebrow }} {{ title }}" {% if not loop.first %}loading="lazy"{% endif %}>
+      {% endif %}
+    </div>
+
+    <div class="panel-copy container-fluid px-3 px-lg-5 pb-5 mb-lg-3">
+      {% if loop.first and username %}
+      <p class="eyebrow mb-3">Welcome back, {{ username }}</p>
+      {% endif %}
+      <p class="eyebrow mb-2">{{ eyebrow }}</p>
+      <h2 class="display-serif display-3 mb-3">{{ title }}</h2>
+      <a href="{{ href }}" class="link-underline-light-petals">{{ cta }}</a>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+<div class="after-stack">
+
+  <!-- ---------- Bestsellers ---------- -->
+  {% set bestsellers = [
+    ("Byredo", "Bal D'Afrique", "/bal-afrique-info.html", "bal-men.jpg", "₱1.99"),
+    ("Xerjoff", "Torino 21", "/torino21-info.html", "torino-men.jpg", "₱1.99"),
+    ("Yves Saint Laurent", "Babycat", "/babycat-info.html", "babycat-men.jpg", "₱1.99"),
+    ("Parfums De Marly", "Althair", "/althair-info.html", "alth-men.jpg", "₱1.99")
+  ] %}
+  <section class="container-fluid px-3 px-lg-5 py-5 my-lg-4">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <p class="eyebrow mb-2">Most loved</p>
+        <h2 class="display-serif display-6 mb-0">Bestsellers</h2>
+      </div>
+      <a href="/men's.html" class="link-ink d-none d-md-inline">Shop all</a>
+    </div>
+
+    <div class="row row-cols-2 row-cols-lg-4 gx-3 gx-lg-4 gy-5">
+      {% for brand, name, href, img, price in bestsellers %}
+      <div class="col">
+        <div class="product-tile">
+          <a href="{{ href }}" class="stretched-link" aria-label="{{ brand }} {{ name }}"></a>
+          <div class="tile-img"><img src="/static/{{ img }}" alt="{{ brand }} {{ name }}" loading="lazy"></div>
+          <p class="tile-name">{{ name }}</p>
+          <p class="tile-brand mb-1">{{ brand }}</p>
+          <p class="tile-price mb-0">{{ price }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <a href="/men's.html" class="link-ink d-md-none d-inline-block mt-4">Shop all</a>
+  </section>
+
+  <!-- ---------- Shop by ingredient ---------- -->
+  {% set families = [
+    ("Fresh", "Papyrus, citrus & green leaves", "/fresh.html", "papyrus.jpg"),
+    ("Woody", "Cedar, vetiver & smoke", "/men's.html", "cedarwood-pic.jpg"),
+    ("Warm & Spicy", "Saffron, amber & tonka", "/winter.html", "saffron.webp")
+  ] %}
+  <section class="container-fluid px-3 px-lg-5 py-5">
+    <div class="row mb-4">
+      <div class="col-lg-6">
+        <p class="eyebrow mb-2">Start with what you love</p>
+        <h2 class="display-serif display-6 mb-3">Shop by ingredient</h2>
+        <p class="text-muted-warm mb-0">Every scent begins with raw materials. Pick the notes that draw you in and we'll show you where they live.</p>
+      </div>
+    </div>
+
+    <div class="row g-3 g-lg-4">
+      {% for name, notes, href, img in families %}
+      <div class="col-md-4">
+        <a href="{{ href }}" class="ingredient-tile">
+          <img src="/static/{{ img }}" alt="{{ notes }}" loading="lazy">
+          <div class="tile-caption">
+            <p class="eyebrow mb-1">{{ notes }}</p>
+            <h3 class="display-serif fs-2 mb-0">{{ name }}</h3>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ---------- Story ---------- -->
+  <section class="container-fluid px-3 px-lg-5 py-5 my-lg-5">
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-6">
+        <img src="/static/fragrance wheel.jpg" class="w-100" style="mix-blend-mode: multiply;" alt="The fragrance wheel" loading="lazy">
+      </div>
+      <div class="col-lg-5 offset-lg-1">
+        <p class="eyebrow mb-2">Our story</p>
+        <h2 class="display-serif display-5 mb-4">A place for <em>smelly waters.</em></h2>
+        <p class="text-muted-warm">Petals gathers designer and niche houses under one roof &mdash; from Byredo and Parfums de Marly to Louis Vuitton and Dior. We believe in delivering sophistication and elegance in every bottle.</p>
+        <p class="text-muted-warm mb-4">Not sure where to start? Every family on the fragrance wheel is a doorway. Find the season that feels like you.</p>
+        <a href="/explore.html" class="btn btn-ink">Explore the collection</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Navbar: transparent over the campaign panels, solid once the content below reaches the top
+  const nav = document.getElementById('siteNav');
+  const stack = document.getElementById('stack');
+  const menu = document.getElementById('mainNav');
+  function updateNav() {
+    const pastStack = stack.getBoundingClientRect().bottom <= nav.offsetHeight;
+    const menuOpen = menu.classList.contains('show');
+    nav.classList.toggle('is-solid', pastStack || menuOpen);
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  menu.addEventListener('show.bs.collapse', () => nav.classList.add('is-solid'));
+  menu.addEventListener('hidden.bs.collapse', updateNav);
+  updateNav();
+</script>
+{% endblock %}

@@ -1,0 +1,432 @@
+/* =========================================
+   1. GLOBAL RESETS & FONTS
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Libertinus Serif", serif;
+    overflow-x: hidden;
+    background-color: #fff;
+    color: #333;
+}
+
+a { text-decoration: none; color: #333; }
+p { color: #555; }
+
+/* FIX: Remove dotted line from abbreviations */
+abbr {
+    text-decoration: none;
+    border-bottom: none;
+}
+
+/* =========================================
+   2. HEADER & NAVBAR (Sleek Style)
+   ========================================= */
+.header {
+    background: radial-gradient(#ffffff, #ffd6d6);
+    padding-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.container {
+    max-width: 1300px;
+    margin: auto;
+    padding: 0 25px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+}
+
+.logo img {
+    width: 120px;
+    display: block; 
+}
+
+/* Search Bar */
+input[type="search"] {
+    width: 400px;
+    padding: 10px 15px;
+    font-size: 14px;
+    border-radius: 25px;
+    border: 1px solid #d89ebb;
+    outline: none;
+    background: rgba(255,255,255,0.9);
+}
+
+nav {
+    flex: 1;
+    text-align: right;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* Icons */
+.bag-logo {
+    width: 25px;
+    height: 25px;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+.menu-icon {
+    width: 25px;
+    margin-left: 20px;
+    cursor: pointer;
+    display: none;
+}
+
+nav ul { display: inline-block; margin-right: 20px; }
+nav ul li { display: inline-block; margin-right: 20px; font-size: 16px;}
+
+/* Dropdown */
+.dropdown { position: relative; display: inline-block; }
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 30px;
+    background-color: #fff;
+    min-width: 160px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    z-index: 100;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: left;
+}
+.dropdown-content a {
+    color: #333;
+    padding: 12px 20px;
+    display: block;
+    font-size: 14px;
+    border-bottom: 1px solid #f4f4f4;
+}
+.dropdown-content a:hover { background-color: #fafafa; }
+
+/* =========================================
+   3. TITLES & SLIDING NAV (The Fix)
+   ========================================= */
+.header-row {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    white-space: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 20px 0;
+    margin-bottom: 20px;
+    scrollbar-width: none;
+}
+.header-row::-webkit-scrollbar { display: none; }
+
+.header-row a, .header-row .title {
+    display: inline-block;
+    scroll-snap-align: center;
+    text-align: center;
+    flex: 0 0 50%;
+    text-decoration: none;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* TITLE FIX: Added width 100% and display block to force centering */
+.title {
+    text-align: center;
+    font-size: 2rem;
+    color: #444;
+    font-weight: bold;
+    margin: 60px 0 40px 0;
+    position: relative;
+    width: 100%; 
+    display: block;
+}
+
+/* Centered Underline */
+.title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #d89ebb;
+    margin: 8px auto 0; /* Auto margins center block elements */
+    border-radius: 2px;
+}
+
+/* Specific rule for the sliding nav title to behave differently */
+.header-row .title {
+    margin: 0; /* Remove big margins inside the slider */
+    width: auto; /* Let flexbox handle width in slider */
+    display: inline-block;
+}
+
+.header-row a {
+    font-size: 1.5rem;
+    color: #bbb;
+    opacity: 0.6;
+    transform: scale(0.9);
+}
+.header-row a:hover { color: #d89ebb; opacity: 1; }
+
+.btn {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid #d89ebb;
+    color: #333;
+    padding: 8px 25px;
+    border-radius: 20px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.btn:hover { background: #d89ebb; color: #fff; }
+
+/* =========================================
+   4. PRODUCT GRID
+   ========================================= */
+.small-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.col-4 {
+    flex-basis: 18%; 
+    padding: 15px;
+    min-width: 180px;
+    margin-bottom: 30px;
+    transition: transform 0.3s;
+    background: #fff;
+    border-radius: 8px;
+    /* Flexbox to force content centering */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.col-4 img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.col-4 h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 5px 0;
+    color: #222;
+    width: 100%;
+}
+
+.col-4 p {
+    font-size: 14px;
+    color: #666;
+}
+
+.col-4:hover { transform: translateY(-5px); }
+
+.price-filter-nav { display: flex; align-items: center; gap: 10px; margin-right: 20px; font-size: 14px; }
+
+/* =========================================
+   5. FOOTER (2-Column Mobile Fix)
+   ========================================= */
+.footer {
+    background: radial-gradient(#ffffff, #ffd6d6);
+    color: #000;
+    padding: 50px 0 20px;
+    border-top: 1px solid #d89ebb;
+    text-align: left;
+}
+
+.footer .row {
+    align-items: flex-start;
+}
+
+.footer h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+.footer ul li {
+    font-size: 13px;
+    margin-bottom: 12px;
+    color: #555;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+.footer ul li:hover { color: #000; }
+
+.footer-col-1, .footer-col-2, .footer-col-3, .footer-col-4 {
+    min-width: 200px;
+    margin-bottom: 20px;
+}
+
+.footer-col-2 {
+    text-align: center;
+    flex: 1;
+}
+
+.footer-col-2 img {
+    width: 80px; 
+    margin-bottom: 15px;
+    opacity: 1; 
+}
+
+.footer-col-2 p {
+    font-size: 12px;
+    font-style: italic;
+    color: #888;
+}
+
+.copyright {
+    text-align: center;
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 40px;
+    letter-spacing: 1px;
+}
+.footer hr { display: none; } 
+
+/* =========================================
+   6. MOBILE OPTIMIZATION (CRUCIAL FIXES)
+   ========================================= */
+@media only screen and (max-width: 800px) {
+
+    /* --- 1. Header Layout (Side-by-Side Fix) --- */
+    .navbar {
+        display: flex;
+        flex-direction: row !important; /* Force row layout */
+        flex-wrap: wrap;     
+        padding: 10px 15px;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    .logo { margin-right: 0; flex: 1; }
+    .logo img { width: 100px; }
+
+    nav {
+        flex: 0;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+    }
+
+    nav ul, .price-filter-nav { display: none !important; } 
+    #priceRange { display: none; }
+
+    .menu-icon { display: block; margin: 0; }
+
+    /* Search Bar drops to next line */
+    .navbar form {
+        order: 3;
+        width: 100%;
+        margin-top: 15px;
+    }
+    input[type="search"] { width: 100%; }
+
+    /* --- 2. Title Spacing --- */
+    .title { 
+        font-size: 1.8rem; 
+        margin: 50px 0 30px 0; /* Add margin back for mobile */
+    }
+    .header-row { gap: 0; padding: 20px 0; }
+    .header-row a, .header-row .title { flex: 0 0 60%; margin: 0; }
+
+    /* --- 3. Product Grid (2 Columns) --- */
+    .small-container { padding: 0 10px; }
+    
+    .row {
+        gap: 10px;
+        justify-content: space-between;
+    }
+
+    .col-4 {
+        flex-basis: 48%; 
+        max-width: 48%;
+        min-width: unset;
+        padding: 10px 5px;
+        margin-bottom: 15px;
+    }
+
+    .col-4 img { height: 130px; margin-bottom: 8px; }
+    .col-4 h4 { font-size: 13px; height: 32px; overflow: hidden; }
+    .col-4 p { font-size: 12px; }
+
+    /* --- 4. Footer (Side-by-Side Columns) --- */
+    .footer {
+        padding: 30px 15px;
+        text-align: center;
+    }
+
+    .footer .row {
+        display: flex;
+        flex-direction: row; 
+        flex-wrap: wrap;     
+        justify-content: center;
+        gap: 0;
+    }
+
+    /* Logo full width */
+    .footer-col-2 { 
+        width: 100%;
+        flex-basis: 100%;
+        order: 1; 
+        margin-bottom: 30px;
+    }
+
+    /* Contact & Follow side-by-side (50% each) */
+    .footer-col-3, .footer-col-4 {
+        width: 50%;
+        flex-basis: 50%;
+        min-width: unset; 
+        order: 2; 
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    
+    .footer h3 { margin-bottom: 15px; }
+}
+
+/* Modals */
+.modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+.modal-content { background-color: #fff; margin: 20% auto; padding: 30px; width: 90%; max-width: 400px; border-radius: 12px; text-align: center; position: relative; }
+.close { position: absolute; right: 20px; top: 15px; font-size: 24px; cursor: pointer; }
+/* =========================================
+   DESKTOP FIX: show the menu + fit the Fresh/Winter row
+   ========================================= */
+@media only screen and (min-width: 801px) {
+    .menu-icon { display: block; }
+
+    .header-row {
+        justify-content: center;
+        gap: 80px;
+        overflow-x: visible;
+    }
+    .header-row a, .header-row .title { flex: 0 0 auto; }
+}

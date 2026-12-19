@@ -1,0 +1,25 @@
+{% extends "category.html" %}
+{% set cat = 'fresh' %}
+{% set page_title = "Fresh Fragrances" %}
+{% set hero_img = "bergamot.avif" %}
+{% set hero_eyebrow = "Collection" %}
+{% set hero_text = "Citrus peel, sea air and green leaves — bright scents for warm days." %}
+
+{# (brand, name, link, image, price in centavos) #}
+{% set products = [
+  ("Byredo", "Bal D'Afrique", "bal-afrique-info.html", "bal-men.jpg", 199),
+  ("Xerjoff", "Torino 21", "torino21-info.html", "torino-men.jpg", 199),
+  ("Versace", "Dylan Blue", "dylan-blue-info.html", "dylan-men.avif", 299),
+  ("Versace", "Man Eau Fraiche", "eau-fraiche-info.html", "eau-men.webp", 399),
+  ("Byredo", "Mojave Ghost", "mojave-ghost-info.html", "ghost-men.jpg", 499),
+  ("Versace", "Pour Homme", "pour-homme-info.html", "homme-men.jpg", 199),
+  ("Creed", "Virgin Island Water", "virgin-island-info.html", "island-men.jpg", 199),
+  ("Prada", "L'Homme", "lhomme-info.html", "l-men.webp", 299),
+  ("Prada", "Luna Rossa Ocean", "luna-rossa-info.html", "luna-men.jpg", 399),
+  ("Orto Parisi", "Megamare", "megamare-info.html", "mega-men.webp", 499),
+  ("Parfums De Marly", "Percival", "percival-info.html", "percival-men.jpg", 199),
+  ("Dior", "Sauvage", "sauvage-info.html", "sauv-men.jpg", 199),
+  ("Mont Blanc", "Legend Spirit", "legend-spirit-info.html", "spirit-men.jpg", 299),
+  ("Louis Vuitton", "City of Stars", "city-of-stars-info.html", "stars-men.jpg", 399),
+  ("Yves Saint Laurent", "Y", "ysl-y-info.html", "ysl-men.jpg", 499)
+] %}

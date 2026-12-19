@@ -1,0 +1,88 @@
+.login-signup-card {
+  background: #fff;
+  max-width: 340px;
+  margin: 70px auto;
+  padding: 42px 30px 36px 30px;
+  border-radius: 16px;
+  box-shadow: 0 3px 36px #e6b6cb3f;
+  text-align: center;
+}
+.login-signup-card h2 {
+  font-size: 1.7em;
+  margin-bottom: 20px;
+  color: #212739;
+  font-weight: bold;
+}
+.tab-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+  border-bottom: 1.5px solid #f4d0df;
+}
+.tab-btn {
+  background: none;
+  border: none;
+  font-size: 1.08em;
+  font-weight: 600;
+  color: #7a6a7b;
+  padding: 0 22px 10px 22px;
+  cursor: pointer;
+}
+.tab-btn.active {
+  color: #cc7cae;
+  border-bottom: 2px solid #cc7cae;
+}
+.login-signup-card label {
+  display: block;
+  text-align: left;
+  margin: 14px 0 4px 4px;
+  color: #513b5c;
+  font-size: 1em;
+  font-weight: 500;
+}
+.login-signup-card input[type="text"],
+.login-signup-card input[type="password"] {
+  width: 100%;
+  padding: 9px 7px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  border: 1.2px solid #deb5c7;
+  font-size: 1em;
+}
+.login-signup-card button[type="submit"] {
+  width: 100%;
+  padding: 10px 0;
+  border-radius: 8px;
+  background: #cc7cae;
+  border: none;
+  color: #fff;
+  font-size: 1em;
+  margin-top: 18px;
+  cursor: pointer;
+  transition: background 0.16s;
+  font-weight: 500;
+}
+.login-signup-card button[type="submit"]:hover {
+  background: #e08ec6;
+}
+
+
+.submit-btn {
+  width: 100%;
+  padding: 10px 0;
+  border-radius: 8px;
+  background: #cc7cae;
+  border: none;
+  color: #fff;
+  font-size: 1em;
+  margin-top: 18px;
+  cursor: pointer;
+  transition: background 0.16s;
+  font-weight: 500;
+  text-align: center;
+  display: inline-block;
+  text-decoration: none;
+}
+.submit-btn:hover {
+  background: #e08ec6;
+}

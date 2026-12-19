@@ -1,0 +1,25 @@
+{% extends "category.html" %}
+{% set cat = 'winter' %}
+{% set page_title = "Winter Fragrances" %}
+{% set hero_img = "olibanum.webp" %}
+{% set hero_eyebrow = "Collection" %}
+{% set hero_text = "Resin, vanilla and spice — scents that wrap around you when the air turns cold." %}
+
+{# (brand, name, link, image, price in centavos) #}
+{% set products = [
+  ("Yves Saint Laurent", "Babycat", "babycat-info.html", "babycat-men.jpg", 199),
+  ("Parfums De Marly", "Althair", "althair-info.html", "alth-men.jpg", 199),
+  ("Mercedes Benz", "Club Black", "clubblack-info.html", "benz-men.jpg", 299),
+  ("Killian", "Angels' Share", "angels-share-info.html", "share-men.jpg", 399),
+  ("Parfums De Marly", "Oajan", "oajan-info.html", "oajan-men.webp", 499),
+  ("Viktor&Rolf", "Spicebomb Extreme", "spicebomb-info.html", "spice-men.webp", 199),
+  ("Giorgio Armani", "Stronger With You Absolutely", "strongerwithyou-info.html", "you-men.webp", 199),
+  ("Azzaro", "Most Wanted Parfum", "mostwanted-info.html", "wanted-men.jpg", 299),
+  ("Bond No. 9", "New York Nights", "newyorknights-info.html", "new-men.jpg", 399),
+  ("Dolce&Gabbana", "The One", "theone-info.html", "one-men.jpg", 499),
+  ("Byredo", "Vanille Antique", "vanilleantique-info.html", "vanille-men.jpg", 199),
+  ("Tom Ford", "Fucking Fabulous", "fabulous-info.html", "fab-men.jpg", 199),
+  ("Tom Ford", "Tobacco Vanille", "tobaccovanille-info.html", "tobacco-men.jpg", 299),
+  ("Guerlain", "Angélique Noire", "angelique-info.html", "noire-men.webp", 399),
+  ("Maison Margiela", "Jazz Club", "jazzclub-info.html", "jazz-men.jpg", 499)
+] %}

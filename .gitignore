@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Flask / SQLite (created automatically on first run)
+instance/
+petals.db
+
+# Private data: customer accounts and orders (names, phones, addresses)
+users.json
+order.json
+
+# Backups and local leftovers
+*.bak
+.wtest
+*.url
+*.pdf
+static/tempid.JPG
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

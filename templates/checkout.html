@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-3 px-lg-5 py-5">
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb eyebrow mb-0">
+      <li class="breadcrumb-item"><a href="/cart" class="text-reset text-decoration-none">Bag</a></li>
+      <li class="breadcrumb-item active text-dark" aria-current="page">Checkout</li>
+    </ol>
+  </nav>
+  <h1 class="display-serif display-4 mb-5">Checkout</h1>
+
+  <form action="/place_order" method="POST" id="checkoutForm" class="row g-5 needs-validation" novalidate>
+
+    <!-- ---------- Left: details ---------- -->
+    <div class="col-lg-7">
+
+      <p class="eyebrow mb-3">1 &middot; Shipping</p>
+      <div class="row g-3 mb-5">
+        <div class="col-12">
+          <label class="form-label small" for="name">Full name</label>
+          <input type="text" class="form-control petals-input" id="name" name="name" placeholder="Juan Dela Cruz" autocomplete="name" required>
+          <div class="invalid-feedback">Please enter your name.</div>
+        </div>
+        <div class="col-12">
+          <label class="form-label small" for="phone">Phone number</label>
+          <input type="tel" class="form-control petals-input" id="phone" name="phone" placeholder="0917 123 4567" autocomplete="tel" required>
+          <div class="invalid-feedback">Please enter a phone number.</div>
+        </div>
+        <div class="col-12">
+          <label class="form-label small" for="address">Address</label>
+          <input type="text" class="form-control petals-input" id="address" name="address" placeholder="Unit, street, subdivision" autocomplete="street-address" required>
+          <div class="invalid-feedback">Please enter your address.</div>
+        </div>
+        <div class="col-7">
+          <label class="form-label small" for="city">City</label>
+          <input type="text" class="form-control petals-input" id="city" name="city" placeholder="Manila" autocomplete="address-level2" required>
+          <div class="invalid-feedback">Please enter a city.</div>
+        </div>
+        <div class="col-5">
+          <label class="form-label small" for="zip">Zip code</label>
+          <input type="text" class="form-control petals-input" id="zip" name="zip" placeholder="1000" inputmode="numeric" autocomplete="postal-code" required>
+          <div class="invalid-feedback">Required.</div>
+        </div>
+      </div>
+
+      <p class="eyebrow mb-3">2 &middot; Payment</p>
+      <div class="row g-2 mb-3" role="radiogroup" aria-label="Payment method">
+        {% for value, label, icon in [("card", "Card", "bi-credit-card"), ("gcash", "GCash", "bi-phone"), ("cod", "Cash on delivery", "bi-cash")] %}
+        <div class="col-4">
+          <input type="radio" class="btn-check" name="payment_method" id="pay-{{ value }}" value="{{ value }}" {{ 'checked' if loop.first }}>
+          <label class="btn btn-size w-100 py-3" for="pay-{{ value }}"><i class="bi {{ icon }} d-block fs-5 mb-1"></i>{{ label }}</label>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="payment-panel" data-method="card">
+        <p class="small text-muted-warm mb-3"><i class="bi bi-info-circle"></i> This is a demo store: card details are not saved or sent. Please don't enter a real card.</p>
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label small" for="cardNo">Card number</label>
+            <input type="text" class="form-control petals-input" id="cardNo" placeholder="0000 0000 0000 0000" autocomplete="off">
+          </div>
+          <div class="col-6">
+            <label class="form-label small" for="cardExp">Expiry</label>
+            <input type="text" class="form-control petals-input" id="cardExp" placeholder="MM/YY" autocomplete="off">
+          </div>
+          <div class="col-6">
+            <label class="form-label small" for="cardCvv">CVV</label>
+            <input type="text" class="form-control petals-input" id="cardCvv" placeholder="123" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <div class="payment-panel d-none" data-method="gcash">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <img src="/static/gcash-logo.png" alt="GCash" style="height: 40px;">
+          <p class="small text-muted-warm mb-0">Pay ₱{{ "{:,.2f}".format(total) }} in the GCash app, then enter the reference number.</p>
+        </div>
+        <label class="form-label small" for="gcashRef">GCash reference number</label>
+        <input type="text" class="form-control petals-input" id="gcashRef" name="gcash_ref" placeholder="Reference no." inputmode="numeric">
+      </div>
+
+      <div class="payment-panel d-none" data-method="cod">
+        <p class="text-muted-warm mb-0">You'll pay <strong class="text-dark">₱{{ "{:,.2f}".format(total) }}</strong> in cash when your order arrives. Please prepare the exact amount if possible.</p>
+      </div>
+    </div>
+
+    <!-- ---------- Right: summary ---------- -->
+    <div class="col-lg-5">
+      <div class="summary-box">
+        <p class="eyebrow mb-4">Your order</p>
+        <ul class="list-unstyled mb-4">
+          {% for item in cart_items %}
+          <li class="d-flex gap-3 mb-3 align-items-center">
+            <div class="cart-thumb cart-thumb-sm"><img src="{{ item.image|asset }}" alt=""></div>
+            <div class="flex-grow-1 small">
+              <div>{{ item.name }}</div>
+              <div class="text-muted-warm">{{ item.size }} ml &middot; Qty {{ item.qty }}</div>
+            </div>
+            <div class="small text-nowrap">₱{{ "{:,.2f}".format(item.price * item.qty) }}</div>
+          </li>
+          {% endfor %}
+        </ul>
+        <div class="d-flex justify-content-between mb-2 small"><span class="text-muted-warm">Subtotal</span><span>₱{{ "{:,.2f}".format(total) }}</span></div>
+        <div class="d-flex justify-content-between mb-3 small"><span class="text-muted-warm">Delivery</span><span>Free</span></div>
+        <div class="d-flex justify-content-between border-top pt-3 mb-4 fs-5"><span>Total</span><span>₱{{ "{:,.2f}".format(total) }}</span></div>
+        <button type="submit" class="btn btn-ink w-100">Place order</button>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Show the panel for the chosen payment method
+  document.querySelectorAll('input[name="payment_method"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      document.querySelectorAll('.payment-panel').forEach(p => p.classList.toggle('d-none', p.dataset.method !== radio.value));
+    });
+  });
+
+  // Bootstrap form validation
+  const form = document.getElementById('checkoutForm');
+  form.addEventListener('submit', e => {
+    if (!form.checkValidity()) { e.preventDefault(); e.stopPropagation(); }
+    form.classList.add('was-validated');
+  });
+</script>
+{% endblock %}

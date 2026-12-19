@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Petals{% endblock %} | Petals</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/static/petals.css" rel="stylesheet">
+  {% block head %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100 {% block body_class %}{% endblock %}">
+
+<!-- ---------- NAVBAR ---------- -->
+<nav class="navbar navbar-expand-lg petals-nav {% block nav_class %}sticky-top{% endblock %} py-2" id="siteNav">
+  <div class="container-fluid px-3 px-lg-5 position-relative">
+    <button class="navbar-toggler px-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <a class="navbar-brand" href="/website.html"><img src="/static/logo.png" alt="Petals"></a>
+
+    <a href="/cart" class="d-lg-none nav-icon fs-5" aria-label="Cart"><i class="bi bi-bag"></i></a>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto py-3 py-lg-0">
+        <li class="nav-item"><a class="nav-link {{ 'active' if active == 'home' }}" href="/website.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link {{ 'active' if active == 'explore' }}" href="/explore.html">Explore</a></li>
+        <li class="nav-item"><a class="nav-link {{ 'active' if active == 'mens' }}" href="/men's.html">Men's</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#aboutUsModal">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#callUsModal">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-4 pb-3 pb-lg-0">
+        <form role="search" action="/search" method="get" class="flex-grow-1">
+          <input class="form-control search-underline" type="search" name="q" placeholder="SEARCH" aria-label="Search">
+        </form>
+        {% if session.get('user_name') %}
+        <a href="/logout" class="nav-link text-nowrap">Log out</a>
+        {% endif %}
+        <a href="/cart" class="d-none d-lg-inline nav-icon fs-5" aria-label="Cart"><i class="bi bi-bag"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="flex-grow-1">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ---------- FOOTER ---------- -->
+<footer class="petals-footer pt-5 pb-4">
+  <div class="container-fluid px-3 px-lg-5">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <p class="display-serif fs-2 mb-1">Petals</p>
+        <p class="text-muted-warm font-serif fst-italic fs-5 mb-0">A place for smelly waters.</p>
+      </div>
+      <div class="col-6 col-lg-2 offset-lg-1">
+        <h3 class="mb-3">Contact</h3>
+        <ul class="list-unstyled"><li>Email</li><li>Telephone</li><li>Legal</li></ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h3 class="mb-3">Follow</h3>
+        <ul class="list-unstyled"><li>Facebook</li><li>X</li><li>Instagram</li><li>Tiktok</li><li>Youtube</li></ul>
+      </div>
+    </div>
+    <p class="eyebrow mt-5 mb-0">Petals © &middot; Petals ® &middot; Petals ™</p>
+  </div>
+</footer>
+
+<!-- ---------- CALL US MODAL ---------- -->
+<div class="modal fade" id="callUsModal" tabindex="-1" aria-labelledby="callUsLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="callUsLabel">Contact Us</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Wherever you are, our Advisors will be delighted to assist you.</p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <a class="btn btn-outline-dark btn-sm rounded-0" href="mailto:patriogabrielpatdu@gmail.com"><i class="bi bi-envelope"></i> Email</a>
+          <span class="btn btn-outline-dark btn-sm rounded-0 disabled"><i class="bi bi-chat-dots"></i> Message</span>
+          <span class="btn btn-outline-dark btn-sm rounded-0 disabled"><i class="bi bi-instagram"></i> Instagram</span>
+        </div>
+        <hr>
+        <div class="row">
+          <div class="col-md-4">
+            <ul class="list-unstyled">
+              <li>Need Help?</li><li>FAQ</li><li>Care Service</li><li class="fw-semibold mt-2">Find a Store</li>
+              <li><ruby>Tokyo<rt>東京</rt></ruby></li>
+              <li><ruby>Beijing<rt>北京</rt></ruby></li>
+              <li><ruby>Seoul<rt>서울</rt></ruby></li>
+            </ul>
+          </div>
+          <div class="col-md-8">
+            <div class="ratio ratio-4x3">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d61797.56620980761!2d120.90430974863278!3d14.522082600000013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397cd4d08e1feef%3A0x4530bf51ed996ba!2sLouis%20Vuitton!5e0!3m2!1sen!2sph!4v1760517122228!5m2!1sen!2sph"
+                      style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- ABOUT US MODAL ---------- -->
+<div class="modal fade" id="aboutUsModal" tabindex="-1" aria-labelledby="aboutUsLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <img src="/static/logo.png" alt="" style="height: 40px;" class="me-2">
+        <h2 class="modal-title h5" id="aboutUsLabel">Petals</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Welcome to our fragrance shop! We believe in delivering sophistication and elegance in every bottle. Our passion for luxury scents drives us to offer only the best to our customers.</p>
+        <table class="table table-sm mb-0" style="--bs-table-bg: transparent;">
+          <thead><tr><th>Brands</th><th>Fragrance</th></tr></thead>
+          <tbody>
+            <tr><td>Louis Vuitton</td><td>Symphony, Imagination, Ombre Nomade</td></tr>
+            <tr><td>Parfums De Marly</td><td>Althair, Greenley, Percival</td></tr>
+            <tr><td>Versace</td><td>Dylan Blue, Eros Flame, Pour Homme</td></tr>
+            <tr><td>Yves Saint Laurent</td><td>Libre, Myslf, Y</td></tr>
+            <tr><td>Dior</td><td>Sauvage, Elixir, Homme Intense</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<audio id="callAudio" src="/static/audioCall.mp3"></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Stop the call audio when the Contact modal closes
+  document.getElementById('callUsModal').addEventListener('hidden.bs.modal', () => {
+    const audio = document.getElementById('callAudio');
+    audio.pause(); audio.currentTime = 0;
+  });
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

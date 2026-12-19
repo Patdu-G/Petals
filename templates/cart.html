@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Your Bag{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-3 px-lg-5 py-5">
+  <p class="eyebrow mb-2">Shopping</p>
+  <h1 class="display-serif display-4 mb-5">Your bag</h1>
+
+  {% if cart_items %}
+  <div class="row g-5">
+    <!-- Items -->
+    <div class="col-lg-8">
+      <ul class="list-unstyled mb-0 border-top">
+        {% for item in cart_items %}
+        <li class="d-flex gap-3 gap-md-4 py-4 border-bottom align-items-start">
+          <div class="cart-thumb"><img src="{{ item.image|asset }}" alt="{{ item.name }}"></div>
+          <div class="flex-grow-1">
+            <div class="d-flex justify-content-between gap-3">
+              <p class="tile-name mt-0">{{ item.name }}</p>
+              <p class="mb-0 text-nowrap">₱{{ "{:,.2f}".format(item.price * item.qty) }}</p>
+            </div>
+            <p class="text-muted-warm small mb-1">{{ item.size }} ml &middot; Qty {{ item.qty }}</p>
+            <p class="text-muted-warm small mb-3">₱{{ "{:,.2f}".format(item.price) }} each</p>
+            <form action="/cart/remove/{{ loop.index0 }}" method="post" class="d-inline">
+              <button type="submit" class="btn btn-link link-ink p-0">Remove</button>
+            </form>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      <a href="/explore.html" class="link-ink d-inline-block mt-4">Continue shopping</a>
+    </div>
+
+    <!-- Summary -->
+    <div class="col-lg-4">
+      <div class="summary-box">
+        <p class="eyebrow mb-4">Summary</p>
+        <div class="d-flex justify-content-between mb-2"><span class="text-muted-warm">Subtotal</span><span>₱{{ "{:,.2f}".format(total) }}</span></div>
+        <div class="d-flex justify-content-between mb-4"><span class="text-muted-warm">Delivery</span><span>Free</span></div>
+        <div class="d-flex justify-content-between border-top pt-3 mb-4 fs-5"><span>Total</span><span>₱{{ "{:,.2f}".format(total) }}</span></div>
+        <a href="/checkout" class="btn btn-ink w-100">Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  {% else %}
+  <div class="py-5 border-top">
+    <p class="font-serif fst-italic fs-3 text-muted-warm mb-4">Your bag is empty.</p>
+    <a href="/explore.html" class="btn btn-ink">Explore the collection</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
